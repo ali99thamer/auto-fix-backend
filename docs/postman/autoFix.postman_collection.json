@@ -1,0 +1,1526 @@
+{
+  "info": {
+    "_postman_id": "4e7c3e52-50af-4ae7-b2b8-69318ce2d424",
+    "name": "autoFix",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "18339795",
+    "_collection_link": "https://go.postman.co/collection/18339795-4e7c3e52-50af-4ae7-b2b8-69318ce2d424?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\" : \"admin1@autofix.com\",\n    \"password\": \"Password@1234\"\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "request-otp",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk1NDQ1OTIsImV4cCI6MTc2OTgwMzc5Mn0.q0K3hZ8VDHp__gcHpv4CrWGJkrM-T_0fFM2umd4B4jI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alithamer.99.29@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/request-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "request-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk1NDQ1OTIsImV4cCI6MTc2OTgwMzc5Mn0.q0K3hZ8VDHp__gcHpv4CrWGJkrM-T_0fFM2umd4B4jI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstName\": \"Rassol\",\n    \"lastName\": \"Mohammed\",\n    \"role\": \"ENGINEER\",\n    \"email\" : \"rassol@autoFix.com\",\n    \"password\": \"Rassol@2000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "verify-otp",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk1NDQ1OTIsImV4cCI6MTc2OTgwMzc5Mn0.q0K3hZ8VDHp__gcHpv4CrWGJkrM-T_0fFM2umd4B4jI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin1@autofix.com\",\n    \"otp\":\"558842\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/verify-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "verify-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset-password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk1NDQ1OTIsImV4cCI6MTc2OTgwMzc5Mn0.q0K3hZ8VDHp__gcHpv4CrWGJkrM-T_0fFM2umd4B4jI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alithamer.99.29@gmail.com\",\n    \"password\" : \"Ali1999@Ali1999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change_password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\" : \"admin1@autofix.com\",\n    \"currentPassword\" :\"383832\",\n    \"newPassword\" : \"382932\"\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/change-password-first-time",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "change-password-first-time"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "service",
+      "item": [
+        {
+          "name": "create_service",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk3MTU4NDYsImV4cCI6MTc2OTk3NTA0Nn0.OPhglBKo1T1GdskN4lRjg4jX_tkeOikVAr06LHsH_Jw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "8705c57a-6a09-480c-8999-c8146f799257",
+                  "src": "/Users/alithamer/Desktop/me.jpg"
+                },
+                {
+                  "key": "name",
+                  "value": "Oil Change",
+                  "type": "text",
+                  "uuid": "798ea493-ce71-4296-971d-21dc62821e09"
+                },
+                {
+                  "key": "description",
+                  "value": "k;dka;kd;adka",
+                  "type": "text",
+                  "uuid": "e1a51133-b192-4aa6-a586-c69f43804b27"
+                },
+                {
+                  "key": "price",
+                  "value": "50000",
+                  "type": "text",
+                  "uuid": "0d1fba6a-d399-4aa4-81e0-06679c11b753"
+                },
+                {
+                  "key": "duration",
+                  "value": "15",
+                  "type": "text",
+                  "uuid": "eb3ba56a-5b6f-461d-af07-8ca3fbd7017b"
+                },
+                {
+                  "key": "type",
+                  "value": "kdkd",
+                  "type": "text",
+                  "uuid": "7637ae32-6a75-48eb-bf61-768df9174c32"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "services",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update_service",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk3MTU4NDYsImV4cCI6MTc2OTk3NTA0Nn0.OPhglBKo1T1GdskN4lRjg4jX_tkeOikVAr06LHsH_Jw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "8705c57a-6a09-480c-8999-c8146f799257",
+                  "src": "/Users/alithamer/Desktop/me.jpg"
+                },
+                {
+                  "key": "name",
+                  "value": "إصلاح المحرك",
+                  "type": "text",
+                  "uuid": "798ea493-ce71-4296-971d-21dc62821e09"
+                },
+                {
+                  "key": "description",
+                  "value": "إصلاح أعطال وأجزاء المحرك وتحسين الأداء.",
+                  "type": "text",
+                  "uuid": "e1a51133-b192-4aa6-a586-c69f43804b27"
+                },
+                {
+                  "key": "price",
+                  "value": "50000",
+                  "type": "text",
+                  "uuid": "0d1fba6a-d399-4aa4-81e0-06679c11b753"
+                },
+                {
+                  "key": "duration",
+                  "value": "15",
+                  "type": "text",
+                  "uuid": "eb3ba56a-5b6f-461d-af07-8ca3fbd7017b"
+                },
+                {
+                  "key": "type",
+                  "value": "ENGINE_SERVICE",
+                  "type": "text",
+                  "uuid": "7637ae32-6a75-48eb-bf61-768df9174c32"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "services"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete-services",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "8705c57a-6a09-480c-8999-c8146f799257",
+                  "src": "/Users/alithamer/Desktop/me.jpg"
+                },
+                {
+                  "key": "name",
+                  "value": "إصلاح المحرك",
+                  "type": "text",
+                  "uuid": "798ea493-ce71-4296-971d-21dc62821e09"
+                },
+                {
+                  "key": "description",
+                  "value": "إصلاح أعطال وأجزاء المحرك وتحسين الأداء.",
+                  "type": "text",
+                  "uuid": "e1a51133-b192-4aa6-a586-c69f43804b27"
+                },
+                {
+                  "key": "price",
+                  "value": "50000",
+                  "type": "text",
+                  "uuid": "0d1fba6a-d399-4aa4-81e0-06679c11b753"
+                },
+                {
+                  "key": "duration",
+                  "value": "15",
+                  "type": "text",
+                  "uuid": "eb3ba56a-5b6f-461d-af07-8ca3fbd7017b"
+                },
+                {
+                  "key": "type",
+                  "value": "ENGINE_SERVICE",
+                  "type": "text",
+                  "uuid": "7637ae32-6a75-48eb-bf61-768df9174c32"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services/إصلاح المحرك",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "services",
+                "إصلاح المحرك"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-all-services",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "get-service-by-name",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/services/صيانة أساسية",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "services",
+                "صيانة أساسية"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-service-image",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "e0b5b692-1ce5-4957-b7e2-7b5cccd9083f",
+                  "src": "/Users/alithamer/Desktop/me.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/services/صيانة أساسية/image",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "services",
+                "صيانة أساسية",
+                "image"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "get-profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"first_name\":\"Ali\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update-photo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5NzgwNTgsImV4cCI6MTc3MDIzNzI1OH0.-t3CZ1eW5JOYQENtt5jFO_s7mgP_F1ZlyFuF9m6MFN8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"first_name\":\"Ali\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/users/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-all-users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users?page=1&limit=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "technicians",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/technicians",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "technicians"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "engineers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/engineers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "engineers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "customers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/engineers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "engineers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/customer7@example.com",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "customer7@example.com"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFsaXRoYW1lci45OS4yOUBnbWFpbC5jb20iLCJmaXJzdE5hbWUiOiJBbGkiLCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk5ODQ1MzEsImV4cCI6MTc3MDI0MzczMX0.zyuM1EtnmWQTZritFC9R6NGQsnx1TNOIomc-uTwx2Ug",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/users/customer6@example.com",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "customer6@example.com"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "vehicle",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMUBleGFtcGxlLmNvbSIsImZpcnN0TmFtZSI6IkFsaWNlIiwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzcwMDM2NDg0LCJleHAiOjE3NzAyOTU2ODR9.SE_OQ2vXvXIcpTU79y4zla7hvRWhgdwVtmDXeuiilcQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "  {\n    \"VIN\": \"WBA3A5C59DF123456\",\n    \"brand\": \"BMW\",\n    \"model\": \"320i\",\n    \"year\": 2019,\n    \"registration_number\": \"XYZ-9876\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/vehicles/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "vehicles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-my-vehicle",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMUBleGFtcGxlLmNvbSIsImZpcnN0TmFtZSI6IkFsaWNlIiwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzcwMDM2NDg0LCJleHAiOjE3NzAyOTU2ODR9.SE_OQ2vXvXIcpTU79y4zla7hvRWhgdwVtmDXeuiilcQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "  {\n    \"VIN\": \"WBA3A5C59DF123456\",\n    \"brand\": \"BMW\",\n    \"model\": \"320i\",\n    \"year\": 2019,\n    \"registration_number\": \"XYZ-9876\"\n  }"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/vehicles/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "vehicles",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMUBleGFtcGxlLmNvbSIsImZpcnN0TmFtZSI6IkFsaWNlIiwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzcwMDM2NDg0LCJleHAiOjE3NzAyOTU2ODR9.SE_OQ2vXvXIcpTU79y4zla7hvRWhgdwVtmDXeuiilcQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"year\":2021\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/vehicles/1HGCM82633A004352",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "vehicles",
+                "1HGCM82633A004352"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "booking",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMkBhdXRvZml4LmNvbSIsImZpcnN0TmFtZSI6Ik1vbmEiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3NzAwNzA0NTQsImV4cCI6MTc3MDMyOTY1NH0.7NuSPrNQKWfQbS1G3PeuL_1rTtYYhoA8tprSzKrsm5o",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"serviceNames\":[\"تصليح المكيف\" , \"إصلاح كهرباء السيارة\"],\n    \"location\" : \"بغداد الحرية , مقابل هايبر ماركت التعاون\",\n    \"vehicle\" : {\"VIN\": \"1HGCR2F3XFA027534\"}\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create Copy",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMkBhdXRvZml4LmNvbSIsImZpcnN0TmFtZSI6Ik1vbmEiLCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3NzAwNzA0NTQsImV4cCI6MTc3MDMyOTY1NH0.7NuSPrNQKWfQbS1G3PeuL_1rTtYYhoA8tprSzKrsm5o",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"serviceNames\":[\"تصليح المكيف\" , \"إصلاح كهرباء السيارة\"],\n    \"location\" : \"بغداد الحرية , مقابل هايبر ماركت التعاون\",\n    \"vehicle\" : {\"VIN\": \"1HGCR2F3XFA027534\"}\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMDc1NzY2LCJleHAiOjE3NzAzMzQ5NjZ9.KocdOZJeIlbpxOV3W-ryZnS6O8aq8EOdpgMEjhb-5PI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"engineer_email\":\"engineer1@autofix.com\",\n    \"technician_emails\":[\"tech1@autofix.com\" , \"tech3@autofix.com\"],\n    \"schedule_time\": \"2026-02-15T17:30:00\"\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/bookings/2/assign",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "bookings",
+                "2",
+                "assign"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-all-booking",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "my-booking",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "get-by-date",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "get-by-engineer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlY2gxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiSGFzc2FuIiwicm9sZSI6IlRFQ0hOSUNJQU4iLCJpYXQiOjE3NzAwNzg4MjYsImV4cCI6MTc3MDMzODAyNn0.eW-38BsCIjMNKODrrTGeS7Q-hfrE_b2F07K0E-CodJk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/bookings/engineer/engineer1@autofix.com",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "bookings",
+                "engineer",
+                "engineer1@autofix.com"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "booking-by-tech",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlY2gxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiSGFzc2FuIiwicm9sZSI6IlRFQ0hOSUNJQU4iLCJpYXQiOjE3NzAwNzg4MjYsImV4cCI6MTc3MDMzODAyNn0.eW-38BsCIjMNKODrrTGeS7Q-hfrE_b2F07K0E-CodJk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/bookings/technician-bookings?email=tech1@autofix.com&date=2026-02-11",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "bookings",
+                "technician-bookings"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "tech1@autofix.com"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-02-11"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "payment",
+      "item": [
+        {
+          "name": "get-all-payment",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "my-payments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyMUBhdXRvZml4LmNvbSIsImZpcnN0TmFtZSI6IkFobWVkIiwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzcwMTIxNTc1LCJleHAiOjE3NzAzODA3NzV9.m-1_PXccLiqvRRZkZne3NvFsoX1xu8UBETiaEanjuAQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/payments/my-payments",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "payments",
+                "my-payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "payment-per-booking",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/payments/booking/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "payments",
+                "booking",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "payment-per-date",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/payments/date/2026-02-02",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "payments",
+                "date",
+                "2026-02-02"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "payment-per-id",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "item": [
+        {
+          "name": "get-all-inventory",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/inventory",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "inventory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\" : \"أطار مركبة\",\n    \"quantity\" : 500,\n    \"price\" : 35000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventory",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "inventory"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n    \"quantity\" : 500\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventory/8f90f618-010f-11f1-a634-12e4ecca7fa6",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "inventory",
+                "8f90f618-010f-11f1-a634-12e4ecca7fa6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \n    \"quantity\" : 500\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventory/cml6rx6g50000v69n8b8q1cnx",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "inventory",
+                "cml6rx6g50000v69n8b8q1cnx"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "join-to-service",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbmFnZXIxQGF1dG9maXguY29tIiwiZmlyc3ROYW1lIjoiU2FyYSIsInJvbGUiOiJNQU5BR0VSIiwiaWF0IjoxNzcwMTIxNTk0LCJleHAiOjE3NzAzODA3OTR9.hG9fytW2m-2GTgIbRHbpKt6pBOaaQt5wLBeTXwTUx1M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"inventoryId\" : \"8f90f618-010f-11f1-a634-12e4ecca7fa6\",\n    \"serviceName\" : \"إصلاح كهرباء السيارة\",\n    \"quantity\" : 1\n    \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/inventory/join-service",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "inventory",
+                "join-service"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "share",
+      "item": [
+        {
+          "name": "image-by-folder",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "booking_image",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "autofix-backend",
+  "version": "1.0.0",
+  "description": "full back end for auto fix application to serve car maintaing services",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --watch 'src/**/*.ts' --exec node --import tsx src/server.ts",
+    "dev2": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "npx tsx dist/server.js",
+    "prisma:generate": "prisma generate"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.4.1",
+    "@prisma/client": "^7.4.1",
+    "@types/cors": "^2.8.19",
+    "@types/multer": "^2.0.0",
+    "@types/nodemailer": "^7.0.3",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.18.0",
+    "nodemailer": "^7.0.10",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.5",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.9.2",
+    "nodemon": "^3.1.11",
+    "prisma": "^7.4.1",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

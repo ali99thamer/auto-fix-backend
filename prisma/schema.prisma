@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  email             String               @id @unique
+  first_name        String
+  last_name         String
+  hashed_password   String
+  role              UserRole             @default(ENGINEER)
+  profile_photo     String
+  phone_number      String
+  isFirstTimeLogin  Boolean              @default(true)
+  isActive          Boolean              @default(true)
+  customerBooking   Booking[]            @relation("customerBooking")
+  enginnerBooking   Booking[]            @relation("enginnerBooking")
+  technicianBooking BookingTechnicians[]
+  CashDetails       CashDetails[]
+  inventoryAudit    InventoryAudit[]
+  Rating            Rating[]
+  serviceAudit      ServiceAudit[]
+  Vehicle           Vehicle[]
+}
+
+model Booking {
+  id             Int                  @id @unique @default(autoincrement())
+  enginner_email String?
+  customer_email String
+  locatoin       String
+  status         BookingStatus        @default(PENDING)
+  created_at     DateTime             @default(now())
+  schedule_time  DateTime?
+  customer       User                 @relation("customerBooking", fields: [customer_email], references: [email])
+  enginner       User?                @relation("enginnerBooking", fields: [enginner_email], references: [email])
+  images         BookingImage[]
+  inventories    BookingInventory?
+  technicians    BookingTechnicians[]
+  payment        Payment?
+  rating         Rating?
+  services       ServiceBooking[]
+  vehicles       VehicleBooking[]
+
+  @@index([customer_email], map: "Booking_customer_email_fkey")
+  @@index([enginner_email], map: "Booking_enginner_email_fkey")
+}
+
+model BookingImage {
+  booking_id Int
+  image      String  @id
+  booking    Booking @relation(fields: [booking_id], references: [id])
+
+  @@index([booking_id], map: "BookingImage_booking_id_fkey")
+}
+
+model BookingTechnicians {
+  booking_id       Int
+  technician_email String
+  booking          Booking @relation(fields: [booking_id], references: [id])
+  technician       User    @relation(fields: [technician_email], references: [email])
+
+  @@id([booking_id, technician_email])
+  @@index([technician_email], map: "BookingTechnicians_technician_email_fkey")
+}
+
+model Vehicle {
+  VIN                 String           @id
+  brand               String
+  model               String
+  year                Int
+  registration_number String
+  user_email          String
+  user                User             @relation(fields: [user_email], references: [email])
+  bookings            VehicleBooking[]
+
+  @@index([user_email], map: "Vehicle_user_email_fkey")
+}
+
+model VehicleBooking {
+  booking_id Int
+  vehicle_id String
+  booking    Booking @relation(fields: [booking_id], references: [id])
+  vehicle    Vehicle @relation(fields: [vehicle_id], references: [VIN])
+
+  @@id([booking_id, vehicle_id])
+  @@index([vehicle_id], map: "VehicleBooking_vehicle_id_fkey")
+}
+
+model Rating {
+  id               Int     @id @default(autoincrement())
+  technician_email String
+  booking_id       Int     @unique
+  rating           Int
+  comment          String  @db.Text
+  booking          Booking @relation(fields: [booking_id], references: [id])
+  technician       User    @relation(fields: [technician_email], references: [email])
+}
+
+model Payment {
+  payment_id  String        @id @unique
+  booking_id  Int           @unique
+  ammount     Float
+  status      PaymentStatus @default(PENDING)
+  created_at  DateTime      @default(now())
+  cashDetails CashDetails?
+  creditCard  CreditCard?
+  booking     Booking       @relation(fields: [booking_id], references: [id])
+}
+
+model CreditCard {
+  payment_id        String   @id
+  transaction_token String
+  last4digits       String
+  card_type         CardType @default(VISA)
+  payment           Payment  @relation(fields: [payment_id], references: [payment_id])
+}
+
+model CashDetails {
+  payment_id       String   @id
+  technician_email String
+  receipt_number   Int
+  collected_at     DateTime @default(now())
+  payment          Payment  @relation(fields: [payment_id], references: [payment_id])
+  technician       User     @relation(fields: [technician_email], references: [email])
+
+  @@index([technician_email], map: "CashDetails_technician_email_fkey")
+}
+
+model Service {
+  name        String             @id
+  price       Float
+  type        ServiceType        @default(MAINTENANCE)
+  description String             @db.Text
+  duration    Int
+  image       String
+  isActive    Boolean            @default(true)
+  audits      ServiceAudit[]
+  bookings    ServiceBooking[]
+  inventories ServiceInventory[]
+}
+
+model ServiceBooking {
+  booking_id Int
+  service_id String
+  booking    Booking @relation(fields: [booking_id], references: [id])
+  service    Service @relation(fields: [service_id], references: [name])
+
+  @@id([booking_id, service_id])
+  @@index([service_id], map: "ServiceBooking_service_id_fkey")
+}
+
+model ServiceAudit {
+  id           String   @id @unique @default(cuid())
+  service_name String
+  user_email   String
+  action       String
+  change_data  String   @db.LongText
+  created_at   DateTime @default(now())
+  service      Service  @relation(fields: [service_name], references: [name])
+  user         User     @relation(fields: [user_email], references: [email])
+
+  @@index([service_name], map: "ServiceAudit_service_name_fkey")
+  @@index([user_email], map: "ServiceAudit_user_email_fkey")
+}
+
+model Inventory {
+  id         String             @id @unique @default(cuid())
+  name       String
+  quantity   Int
+  price      Float
+  created_at DateTime           @default(now())
+  isActive   Boolean            @default(true)
+  bookings   BookingInventory?
+  audits     InventoryAudit[]
+  services   ServiceInventory[]
+}
+
+model ServiceInventory {
+  service_name String
+  inventory_id String
+  quantity     Int
+  inventory    Inventory @relation(fields: [inventory_id], references: [id])
+  service      Service   @relation(fields: [service_name], references: [name])
+
+  @@id([service_name, inventory_id])
+  @@index([inventory_id], map: "ServiceInventory_inventory_id_fkey")
+}
+
+model BookingInventory {
+  booking_id   Int       @unique
+  inventory_id String    @id
+  booking      Booking   @relation(fields: [booking_id], references: [id])
+  inventory    Inventory @relation(fields: [inventory_id], references: [id])
+}
+
+model InventoryAudit {
+  id           String    @id @unique @default(cuid())
+  inventory_id String
+  user_email   String
+  action       String
+  change_data  String    @db.LongText
+  created_at   DateTime  @default(now())
+  inventory    Inventory @relation(fields: [inventory_id], references: [id])
+  user         User      @relation(fields: [user_email], references: [email])
+
+  @@index([inventory_id], map: "InventoryAudit_inventory_id_fkey")
+  @@index([user_email], map: "InventoryAudit_user_email_fkey")
+}
+
+model OTP {
+  id        String   @id @unique @default(cuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  verified  Boolean  @default(false)
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+enum UserRole {
+  ENGINEER
+  ADMIN
+  CUSTOMER
+  TECHNICIAN
+  MANAGER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+}
+
+enum CardType {
+  VISA
+  MASTERCARD
+}
+
+enum ServiceType {
+  MAINTENANCE
+  REPAIR
+  DIAGNOSTIC
+  INSPECTION
+  OIL_CHANGE
+  BRAKE_SERVICE
+  TIRE_SERVICE
+  ALIGNMENT
+  BATTERY_SERVICE
+  ENGINE_SERVICE
+  TRANSMISSION
+  ELECTRICAL
+  AIR_CONDITIONING
+  COOLING_SYSTEM
+  EXHAUST_SYSTEM
+  SUSPENSION
+  BODYWORK
+  PAINTING
+  EMERGENCY
+}

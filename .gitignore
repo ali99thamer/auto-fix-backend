@@ -1,0 +1,33 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/generated/prisma
+/dist
+/build
+/uploads
+/logs
+*.log
+.DS_Store
+.gemini
+
+# Kubernetes and Docker configs
+k8s/
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Secrets and Certificates
+*.pem
+*.key
+*.cert
+*.crt
+secrets/
+credentials/
+.env.*
+!.env.example
+
+# Database data
+*.sqlite
+*.sqlite3
+*.db
